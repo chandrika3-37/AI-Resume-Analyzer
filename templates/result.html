@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis Result</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Resume Analysis Result</h1>
+
+    <h3>Candidate Details</h3>
+
+    <p><b>Name:</b> {{ name }}</p>
+    <p><b>Email:</b> {{ email }}</p>
+
+    <h2>Resume Matching Score</h2>
+
+    <div class="score">
+        {{ score }}%
+    </div>
+
+    <h3>Skills Found</h3>
+
+    {% if skills %}
+        <ul>
+        {% for skill in skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No recognized skills found.</p>
+    {% endif %}
+
+    <h3>Missing Skills</h3>
+
+    {% if missing %}
+        <ul>
+        {% for skill in missing %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No missing skills from the recognized skill list.</p>
+    {% endif %}
+
+    <a href="/">Analyze Another Resume</a>
+
+</div>
+
+</body>
+</html>
